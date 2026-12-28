@@ -1,5 +1,6 @@
 package com.everest.modules.event;
 
+import com.everest.modules.client.binds.ModuleHotkeys;
 import com.everest.modules.client.ui.ModuleBar;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -19,8 +20,11 @@ public class KeyInputHandler {
                 if (client.player != null && !client.player.isSpectator()) ModuleBar.toggleOpen();
             }
 
+            if (client.currentScreen != null) ModuleHotkeys.cancelBinding();
+
             if (ModuleBar.isOpen() && client.player != null && client.currentScreen == null) {
                 while (client.options.useKey.wasPressed()) ModuleBar.useSelected();
+                while (client.options.attackKey.wasPressed()) ModuleBar.toggleBinding();
             }
         });
     }

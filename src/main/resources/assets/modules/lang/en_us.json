@@ -1,5 +1,7 @@
 {
   "key.modules.module_bar": "Toggle Module Bar",
   "category.modules": "Modules",
-  "hud.modules.no_modules": "No modules"
+  "hud.modules.no_modules": "No modules",
+  "hud.modules.press_key": "Press a key to set a hotkey",
+  "hud.modules.press_key_hint": "Esc to cancel, Delete to clear"
 }
