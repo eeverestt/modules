@@ -1,9 +1,23 @@
 # modules
+modules is a simple api for fabric 1.21.1 which serves to attach abilities to the player
 
-## Setup
+# installation
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+`build.gradle`
+```gradle
+repositories {
+	maven {
+		name = "Mountain Maven"
+		url = uri("https://maven.eeverest.dev")
+	}
+}
 
-## License
+dependencies {
+	modImplementation "com.everest.modules:modules:${project.modules_version}"
+}
+```
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+`gradle.properties`
+```gradle
+modules_version=<version number>
+```
