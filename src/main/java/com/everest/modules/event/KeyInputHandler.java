@@ -1,6 +1,6 @@
 package com.everest.modules.event;
 
-import com.everest.modules.client.ModuleBar;
+import com.everest.modules.client.ui.ModuleBar;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;

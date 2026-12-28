@@ -1,6 +1,6 @@
 package com.everest.modules.mixin.client;
 
-import com.everest.modules.client.ModuleBar;
+import com.everest.modules.client.ui.ModuleBar;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.Mouse;
 import org.spongepowered.asm.mixin.Final;

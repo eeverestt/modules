@@ -1,7 +1,7 @@
 package com.everest.modules;
 
-import com.everest.modules.client.ModuleBar;
-import com.everest.modules.client.ModuleSlotScreen;
+import com.everest.modules.client.ui.ModuleBar;
+import com.everest.modules.client.ui.ModuleSlotScreen;
 import com.everest.modules.event.KeyInputHandler;
 import com.everest.modules.networking.ModulePayloads;
 import net.fabricmc.api.ClientModInitializer;

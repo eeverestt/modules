@@ -1,6 +1,7 @@
-package com.everest.modules.client;
+package com.everest.modules.client.ui;
 
 import com.everest.modules.Modules;
+import com.everest.modules.client.binds.ModuleHotkeys;
 import com.everest.modules.core.item.ModuleAssociated;
 import com.everest.modules.networking.ModulePayloads;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -36,13 +37,14 @@ public final class ModuleBar {
     private static double scrollAmount;
     private static float progress;
     private static long lastFrame;
-    private static long lastUse;
+    private static final Map<Identifier, Long> lastUse = new HashMap<>();
     private static Map<Identifier, ItemStack> installed = Map.of();
 
     public static boolean isOpen() { return open; }
 
     public static void toggleOpen() {
         open = !open;
+        ModuleHotkeys.cancelBinding();
         scrollAmount = 0;
     }
 
@@ -72,10 +74,13 @@ public final class ModuleBar {
         selected = 0;
         progress = 0;
         scrollAmount = 0;
+        lastUse.clear();
+        ModuleHotkeys.cancelBinding();
     }
 
     public static void scroll(double amount) {
         if (modules.isEmpty()) return;
+        ModuleHotkeys.cancelBinding();
         scrollAmount += amount;
         int steps = (int) scrollAmount;
         scrollAmount -= steps;
@@ -83,11 +88,23 @@ public final class ModuleBar {
     }
 
     public static void useSelected() {
+        if (progress < 0.75f || modules.isEmpty() || ModuleHotkeys.binding() != null) return;
+        use(modules.get(selected).id());
+    }
+
+    /** Toggles a module if it is currently available in the bar. Used by clicks and hotkeys. */
+    public static void use(Identifier id) {
         long now = Util.getMeasuringTimeMs();
-        if (progress < 0.75f || modules.isEmpty() || now - lastUse < 500) return;
-        lastUse = now;
-        ClientPlayNetworking.send(new ModulePayloads.Toggle(modules.get(selected).id()));
+        if (modules.stream().noneMatch(m -> m.id().equals(id)) || now - lastUse.getOrDefault(id, 0L) < 500) return;
+        lastUse.put(id, now);
+        ClientPlayNetworking.send(new ModulePayloads.Toggle(id));
         MinecraftClient.getInstance().player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.8F, 0.2F);
+    }
+
+    /** Left click: start binding the selected module, or cancel. */
+    public static void toggleBinding() {
+        if (ModuleHotkeys.binding() != null) ModuleHotkeys.cancelBinding();
+        else if (progress >= 0.75f && !modules.isEmpty()) ModuleHotkeys.startBinding(modules.get(selected).id());
     }
 
     public static float hotbarOffset() {
@@ -133,9 +150,18 @@ public final class ModuleBar {
             }
 
             ModulePayloads.Entry current = modules.get(selected);
-            context.drawCenteredTextWithShadow(client.textRenderer,
-                    Text.translatable(current.nameKey()), centerX, y - 16,
-                    enabled.contains(current.id()) ? 0x55FF55 : 0xFFFFFF);
+            if (ModuleHotkeys.binding() != null) {
+                context.drawCenteredTextWithShadow(client.textRenderer,
+                        Text.translatable("hud.modules.press_key"), centerX, y - 16, 0xFFFF55);
+                context.drawCenteredTextWithShadow(client.textRenderer,
+                        Text.translatable("hud.modules.press_key_hint"), centerX, y - 27, 0xAAAAAA);
+            } else {
+                var title = Text.translatable(current.nameKey());
+                Text key = ModuleHotkeys.keyText(current.id());
+                if (key != null) title.append(" [").append(key).append("]");
+                context.drawCenteredTextWithShadow(client.textRenderer, title, centerX, y - 16,
+                        enabled.contains(current.id()) ? 0x55FF55 : 0xFFFFFF);
+            }
         }
         context.getMatrices().pop();
     }

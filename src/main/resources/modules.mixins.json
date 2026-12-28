@@ -8,6 +8,7 @@
 	"client": [
 		"acess.client.HandledScreenAccessor",
 		"client.InGameHudMixin",
+		"client.KeyboardMixin",
 		"client.MinecraftClientMixin",
 		"client.MouseMixin"
 	],

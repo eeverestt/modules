@@ -1,8 +1,6 @@
-package com.everest.modules.client;
+package com.everest.modules.client.ui;
 
 import com.everest.modules.Modules;
-
-import com.everest.modules.builtins.ModuleSlots;
 import com.everest.modules.core.ModuleSlotType;
 import com.everest.modules.core.register.ModuleSlotRegistry;
 import com.everest.modules.mixin.acess.client.HandledScreenAccessor;
@@ -15,7 +13,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
+
 import java.util.List;
 import net.minecraft.util.Identifier;
 

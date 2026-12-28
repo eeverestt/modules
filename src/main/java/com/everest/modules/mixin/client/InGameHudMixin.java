@@ -1,6 +1,6 @@
 package com.everest.modules.mixin.client;
 
-import com.everest.modules.client.ModuleBar;
+import com.everest.modules.client.ui.ModuleBar;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.client.render.RenderTickCounter;
