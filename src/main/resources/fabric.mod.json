@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "modules",
+	"version": "${version}",
+	"name": "modules",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"☆ eeverest",
+		"☆ R0s3y"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "unlicense",
+	"icon": "assets/modules/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.everest.modules.Modules"
+		],
+		"client":[
+			"com.everest.modules.ModulesClient"
+		],
+		"fabric-datagen": [
+			"com.everest.modules.ModulesDataGenerator"
+		]
+	},
+	"mixins": [
+		"modules.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
