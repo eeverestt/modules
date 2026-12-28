@@ -1,0 +1,5 @@
+{
+  "name": "module.modules.test",
+  "texture": "minecraft:textures/item/feather.png",
+  "slot": "modules:toolbox"
+}

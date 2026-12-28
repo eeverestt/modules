@@ -17,6 +17,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.GameRules;
@@ -42,8 +43,14 @@ public final class SlotManager {
             if (player.getItemCooldownManager().isCoolingDown(item)) return TypedActionResult.fail(stack);
             player.getItemCooldownManager().set(item, 10);
             if (player instanceof ServerPlayerEntity server) {
-                Identifier id = associated.getModule().id();
-                ModuleManager.setEnabled(server, id, !ModuleManager.isEnabled(server, id));
+                int handSlot = hand == Hand.MAIN_HAND ? 36 + server.getInventory().selectedSlot : 45;
+                if (server.isSneaking() && install(server, server.playerScreenHandler.getSlot(handSlot))) {
+                    ItemStack returned = server.getStackInHand(hand);
+                    if (!returned.isEmpty()) server.getItemCooldownManager().set(returned.getItem(), 10);
+                } else {
+                    Identifier id = associated.getModule().id();
+                    ModuleManager.setEnabled(server, id, !ModuleManager.isEnabled(server, id));
+                }
             }
             return TypedActionResult.success(stack);
         });

@@ -1,5 +1,7 @@
 package com.everest.modules;
 
+import com.everest.modules.builtins.ModuleSlots;
+import com.everest.modules.core.register.ModuleManager;
 import com.everest.modules.networking.ModulePayloads;
 import net.fabricmc.api.ModInitializer;
 
@@ -15,6 +17,11 @@ public class Modules implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModulePayloads.register();
+		ModuleSlots.init();
+
+		TestModule.init();
+
+		ModuleManager.init();
 
 		LOGGER.info("Hello Fabric world!");
 	}
