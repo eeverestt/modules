@@ -8,6 +8,7 @@ import com.everest.modules.networking.ModulePayloads;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -38,7 +39,9 @@ public final class ModuleManager {
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) ->
                 PlayerLookup.all(server).forEach(ModuleManager::sync));
 
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+        Identifier afterCopy = Modules.id("after_attachment_copy");
+        ServerPlayerEvents.AFTER_RESPAWN.addPhaseOrdering(Event.DEFAULT_PHASE, afterCopy);
+        ServerPlayerEvents.AFTER_RESPAWN.register(afterCopy, (oldPlayer, newPlayer, alive) -> {
             if (!alive) reapply(newPlayer);
             sync(newPlayer);
         });
