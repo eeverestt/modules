@@ -2,9 +2,11 @@ package com.everest.modules.client.ui;
 
 import com.everest.modules.Modules;
 import com.everest.modules.core.ModuleSlotType;
+import com.everest.modules.core.item.ModuleAssociated;
 import com.everest.modules.core.register.ModuleSlotRegistry;
 import com.everest.modules.mixin.acess.client.HandledScreenAccessor;
 import com.everest.modules.networking.ModulePayloads;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
@@ -13,14 +15,16 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.item.ItemStack;
-
-import java.util.List;
 import net.minecraft.util.Identifier;
 
+import java.util.List;
+
 public final class ModuleSlotScreen {
-    private static final Identifier BACKGROUND = Modules.id("module_slots");
-    private static final int SIZE = 18;
-    private static final int PADDING = 4;
+    private static final Identifier HEXAGON = Modules.id("textures/ui/module.png");
+    private static final Identifier SELECTED_HEXAGON = Modules.id("textures/ui/selected_module.png");
+    private static final int SIZE = 26;
+    private static final int ICON_SIZE = 14;
+    private static final int PADDING = 0;
     private static final int COLUMNS = 9;
 
     public static void init() {
@@ -88,16 +92,28 @@ public final class ModuleSlotScreen {
 
         var textRenderer = MinecraftClient.getInstance().textRenderer;
         int top = top(screen, slots.size());
-        context.drawGuiTexture(BACKGROUND, left(screen), top, panelWidth(slots.size()), panelHeight(slots.size()));
 
         ModuleSlotType hovered = slotAt(screen, mouseX, mouseY);
         for (int i = 0; i < slots.size(); i++) {
             int x = left(screen) + PADDING + (i % COLUMNS) * SIZE;
             int y = top + PADDING + (i / COLUMNS) * SIZE;
-            if (slots.get(i).equals(hovered)) context.fill(x, y, x + SIZE, y + SIZE, 0x80FFFFFF);
+
+            Identifier hexagon = slots.get(i).equals(hovered) ? SELECTED_HEXAGON : HEXAGON;
+            RenderSystem.enableBlend();
+            context.drawTexture(hexagon, x, y, SIZE, SIZE, 0f, 0f, SIZE, SIZE, SIZE, SIZE);
+            RenderSystem.disableBlend();
+
             ItemStack stack = ModuleBar.installed(slots.get(i).id());
-            context.drawItem(stack, x + 1, y + 1);
-            context.drawItemInSlot(textRenderer, stack, x + 1, y + 1);
+            if (!(stack.getItem() instanceof ModuleAssociated a)) continue;
+
+            Identifier icon = ModuleBar.icon(a.getModule().id());
+            if (icon != null) {
+                RenderSystem.enableBlend();
+                int inset = (SIZE - ICON_SIZE) / 2;
+                context.drawTexture(icon, x + inset, y + inset, ICON_SIZE, ICON_SIZE,
+                        0f, 0f, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+                RenderSystem.disableBlend();
+            }
         }
 
         if (hovered != null) {

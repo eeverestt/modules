@@ -8,6 +8,7 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -128,17 +129,26 @@ public final class SlotManager {
     }
 
     private static void dropAll(ServerPlayerEntity player) {
-        Map<Identifier, ItemStack> map = installed(player);
-        player.removeAttached(SLOTS);
-        for (ItemStack stack : map.values()) {
+        Map<Identifier, ItemStack> map = new HashMap<>(installed(player));
+        Map<Identifier, ItemStack> retained = new HashMap<>();
+
+        for (var entry : map.entrySet()) {
+            ItemStack stack = entry.getValue();
+
             if (stack.getItem() instanceof ModuleAssociated associated) {
+                if (!associated.drops()) {
+                    retained.put(entry.getKey(), stack);
+                    continue;
+                }
+
                 ModuleManager.setEnabled(player, associated.getModule().id(), false);
             }
-            if (!EnchantmentHelper.hasAnyEnchantmentsWith(stack,
-                    EnchantmentEffectComponentTypes.PREVENT_EQUIPMENT_DROP)) {
+
+            if (!EnchantmentHelper.hasAnyEnchantmentsWith(stack, EnchantmentEffectComponentTypes.PREVENT_EQUIPMENT_DROP)) {
                 player.dropItem(stack.copy(), true, false);
             }
         }
+        player.setAttached(SLOTS, retained);
     }
 
     private static boolean matches(ItemStack stack, Identifier module) {

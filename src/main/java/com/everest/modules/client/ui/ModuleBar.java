@@ -22,6 +22,7 @@ import java.util.Set;
 
 public final class ModuleBar {
     private static final Identifier HEXAGON = Modules.id("textures/ui/module.png");
+    private static final Identifier SELECTED_HEXAGON = Modules.id("textures/ui/selected_module.png");
 
     private static final int HEX_SIZE = 26;
     private static final int ICON_SIZE = 14;
@@ -60,6 +61,7 @@ public final class ModuleBar {
         }).orElse(true)).toList();
         enabled = Set.copyOf(payload.enabled());
         selected = MathHelper.clamp(selected, 0, Math.max(0, modules.size() - 1));
+        //System.out.println("module bar sync " + payload.slots());
     }
 
     public static ItemStack installed(Identifier slot) {
@@ -76,6 +78,7 @@ public final class ModuleBar {
         scrollAmount = 0;
         lastUse.clear();
         ModuleHotkeys.cancelBinding();
+        //new Throwable("module bar reset").printStackTrace();
     }
 
     public static void scroll(double amount) {
@@ -92,7 +95,6 @@ public final class ModuleBar {
         use(modules.get(selected).id());
     }
 
-    /** Toggles a module if it is currently available in the bar. Used by clicks and hotkeys. */
     public static void use(Identifier id) {
         long now = Util.getMeasuringTimeMs();
         if (modules.stream().noneMatch(m -> m.id().equals(id)) || now - lastUse.getOrDefault(id, 0L) < 500) return;
@@ -101,7 +103,6 @@ public final class ModuleBar {
         MinecraftClient.getInstance().player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.8F, 0.2F);
     }
 
-    /** Left click: start binding the selected module, or cancel. */
     public static void toggleBinding() {
         if (ModuleHotkeys.binding() != null) ModuleHotkeys.cancelBinding();
         else if (progress >= 0.75f && !modules.isEmpty()) ModuleHotkeys.startBinding(modules.get(selected).id());
@@ -166,6 +167,12 @@ public final class ModuleBar {
         context.getMatrices().pop();
     }
 
+    public static Identifier icon(Identifier id) {
+        return modules.stream().filter(m -> m.id().equals(id))
+                .map(ModulePayloads.Entry::texture)
+                .findFirst().orElse(null);
+    }
+
     private static void drawSlot(DrawContext context, ModulePayloads.Entry module, int x, int y, boolean isSelected, boolean isEnabled) {
         context.getMatrices().push();
         if (isSelected) {
@@ -178,7 +185,7 @@ public final class ModuleBar {
         float brightness = isSelected ? 1f : 0.7f;
         if (isEnabled) context.setShaderColor(0.4f * brightness, brightness, 0.4f * brightness, 1f);
         else context.setShaderColor(brightness, brightness, brightness, 1f);
-        drawFull(context, HEXAGON, x, y, HEX_SIZE);
+        drawFull(context, isSelected ? SELECTED_HEXAGON : HEXAGON, x, y, HEX_SIZE);
 
         context.setShaderColor(1f, 1f, 1f, 1f);
         int inset = (HEX_SIZE - ICON_SIZE) / 2;

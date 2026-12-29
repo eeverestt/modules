@@ -15,7 +15,7 @@ public class TestModule {
             player -> player.sendMessage(Text.literal("Test module OFF"), false));
 
     public static final Item TEST_ITEM = Registry.register(Registries.ITEM, Modules.id("test_module"),
-            new ModuleItem(new Item.Settings().maxCount(1), TEST));
+            new ModuleItem(new Item.Settings().maxCount(1), TEST, false));
 
     public static void init() {}
 }

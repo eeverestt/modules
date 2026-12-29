@@ -69,7 +69,6 @@ public final class ModuleManager {
     public static void setEnabled(ServerPlayerEntity player, Identifier id, boolean value) {
         Module behaviour = ModuleRegistry.get(id);
         if (behaviour == null || isEnabled(player, id) == value) return;
-        // Only loaded modules can be switched on, and slot modules need their item.
         if (value) {
             var entry = ModuleDataLoader.find(id);
             if (entry.isEmpty() || (entry.get().slot().isPresent() && !SlotManager.has(player, id))) return;

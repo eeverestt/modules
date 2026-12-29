@@ -4,4 +4,6 @@ import com.everest.modules.core.Module;
 
 public interface ModuleAssociated {
     Module getModule();
+
+    boolean drops();
 }
