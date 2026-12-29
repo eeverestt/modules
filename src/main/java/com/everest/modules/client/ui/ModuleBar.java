@@ -134,7 +134,7 @@ public final class ModuleBar {
         int screenHeight = context.getScaledWindowHeight();
 
         context.getMatrices().push();
-        context.getMatrices().translate(0, (1f - visible) * HIDE_DISTANCE, 0);
+        context.getMatrices().translate(0, (1f - visible) * HIDE_DISTANCE, 3000);
 
         if (modules.isEmpty()) {
             context.drawCenteredTextWithShadow(client.textRenderer, Text.translatable("hud.modules.no_modules"), centerX, screenHeight - 20, 0xAAAAAA);
