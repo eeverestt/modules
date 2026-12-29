@@ -18,12 +18,9 @@ public class Modules implements ModInitializer {
 	public void onInitialize() {
 		ModulePayloads.register();
 		ModuleSlots.init();
-
-		TestModule.init();
-
 		ModuleManager.init();
 
-		LOGGER.info("Hello Fabric world!");
+		LOGGER.info("Maniachal Multiple Modded Modules Mayhem Moaded");
 	}
 
 	public static Identifier id(String path) {

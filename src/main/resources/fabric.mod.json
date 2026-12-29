@@ -3,16 +3,16 @@
 	"id": "modules",
 	"version": "${version}",
 	"name": "modules",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "API to add a new type of slot: modules",
 	"authors": [
 		"☆ eeverest",
 		"☆ R0s3y"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "wiki.eeverest.dev/",
+		"sources": "https://github.com/eeverestt/modules"
 	},
-	"license": "unlicense",
+	"license": "Copyleft",
 	"icon": "assets/modules/icon.png",
 	"environment": "*",
 	"entrypoints": {
