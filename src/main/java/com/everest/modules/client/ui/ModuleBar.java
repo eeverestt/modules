@@ -177,7 +177,7 @@ public final class ModuleBar {
         context.getMatrices().push();
         if (isSelected) {
             context.getMatrices().translate(x + HEX_SIZE / 2f, y + HEX_SIZE / 2f - 3, 0);
-            context.getMatrices().scale(1.2f, 1.2f, 1f);
+            //context.getMatrices().scale(1.2f, 1.2f, 1f);
             context.getMatrices().translate(-(x + HEX_SIZE / 2f), -(y + HEX_SIZE / 2f), 0);
         }
 
